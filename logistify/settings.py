@@ -41,7 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     # Created Apps
-    'auth',
+    'authapp',
 ]
 
 MIDDLEWARE = [
@@ -83,6 +83,8 @@ DATABASES = {
         default=config('DATABASE_URL')
     )
 }
+
+AUTH_USER_MODEL = 'authapp.CustomUser'  # Replace 'authapp' with your app's name
 
 
 
