@@ -1,0 +1,8 @@
+POST /api/auth/login/user/ HTTP/1.1
+Host: {{api}}
+Content-Type: application/json
+
+{
+  "username": "{{username1}}",
+  "password": "{{pass1}}"
+}
