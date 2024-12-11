@@ -1,3 +1,5 @@
+import uuid
+
 from django.contrib.auth.models import AbstractUser, Group, Permission
 from django.db import models
 
@@ -23,6 +25,11 @@ class CustomUser(AbstractUser):
         null=True,
         blank=True,
         related_name="users"
+    )
+    id = models.UUIDField(
+        primary_key=True,
+        default=uuid.uuid4,
+        editable=False
     )
     role = models.CharField(max_length=20, choices=ORGANIZATION_ROLES)
     phone = models.CharField(max_length=50, null=True, blank=True)

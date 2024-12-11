@@ -1,3 +1,4 @@
+### Login
 POST /api/auth/login/user/ HTTP/1.1
 Host: {{api}}
 Content-Type: application/json
@@ -5,4 +6,13 @@ Content-Type: application/json
 {
   "username": "{{username1}}",
   "password": "{{pass1}}"
+}
+
+###
+POST /api/auth/logout/user/
+Host: {{api}}
+Content-Type: application/json
+
+{
+  "user_id": "cc9e6a5f-2099-4769-906c-d9aabbb8bff1"
 }

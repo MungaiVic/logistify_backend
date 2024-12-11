@@ -1,10 +1,10 @@
-from django.contrib.auth import authenticate
-from django.shortcuts import render
+from django.contrib.auth import authenticate, logout
+from authapp.models import CustomUser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework import status
 from rest_framework.authtoken.models import Token
-from .serializers import LoginSerializer
+from .serializers import LoginSerializer, LogoutSerializer
 
 
 # Create your views here.
@@ -32,3 +32,26 @@ class UserLogin(APIView):
             return Response(data=user_data, status=status.HTTP_200_OK)
         return Response(data={"message": "Unable to login with the provided credentials"},
                         status=status.HTTP_401_UNAUTHORIZED)
+
+class UserLogout(APIView):
+    serializer_class = LogoutSerializer
+    def post(self, request, *args, **kwargs):
+        serializer = self.serializer_class(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        user_id = request.data["user_id"]
+
+        user_found = CustomUser.objects.get(id=user_id)
+
+        if user_found is not None:
+            token, _ = Token.objects.get_or_create(user=user_found)
+            if token:
+                token.delete()
+                return Response(
+                    data={
+                        "message": "Logout successful"
+                    }, status=status.HTTP_200_OK
+                )
+        return Response(
+            data= {"message": "User not found"},
+            status=status.HTTP_404_NOT_FOUND
+        )
