@@ -1,4 +1,6 @@
 from django.contrib.auth import authenticate, logout
+from rest_framework.permissions import IsAuthenticated, AllowAny
+
 from authapp.models import CustomUser
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -10,6 +12,7 @@ from .serializers import LoginSerializer, LogoutSerializer
 # Create your views here.
 class UserLogin(APIView):
     serializer_class = LoginSerializer
+    permission_classes = [AllowAny, ]
 
     def post(self, request, *args, **kwargs):
         serializer = self.serializer_class(data=request.data)
@@ -35,6 +38,7 @@ class UserLogin(APIView):
 
 class UserLogout(APIView):
     serializer_class = LogoutSerializer
+    permission_classes = [IsAuthenticated,]
     def post(self, request, *args, **kwargs):
         serializer = self.serializer_class(data=request.data)
         serializer.is_valid(raise_exception=True)

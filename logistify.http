@@ -12,6 +12,7 @@ Content-Type: application/json
 POST /api/auth/logout/user/
 Host: {{api}}
 Content-Type: application/json
+Authorization: Bearer 310c1f6e959c529ba111fc84ca479878da47834f
 
 {
   "user_id": "cc9e6a5f-2099-4769-906c-d9aabbb8bff1"
