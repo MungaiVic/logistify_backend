@@ -8,7 +8,7 @@ Content-Type: application/json
   "password": "{{pass1}}"
 }
 
-###
+### Logout
 POST /api/auth/logout/user/
 Host: {{api}}
 Content-Type: application/json
