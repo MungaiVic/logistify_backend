@@ -1,4 +1,5 @@
 from django.contrib.auth import authenticate, logout
+from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated, AllowAny
 
 from authapp.models import CustomUser
@@ -9,7 +10,13 @@ from rest_framework.authtoken.models import Token
 from .serializers import LoginSerializer, LogoutSerializer
 
 
-# Create your views here.
+
+@api_view(["GET","POST"])
+@permission_classes(IsAuthenticated)
+def verify_token(request):
+    return Response(status=status.HTTP_200_OK, data={"message": "Authenticated"})
+
+
 class UserLogin(APIView):
     serializer_class = LoginSerializer
     permission_classes = [AllowAny, ]
