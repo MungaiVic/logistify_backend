@@ -17,6 +17,8 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 
+admin.site.site_title = 'Logistify'
+admin.site.site_header = 'Logistify'
 urlpatterns = [
     path('mkuu/', admin.site.urls),
     path('api/auth/', include('authapp.urls')),

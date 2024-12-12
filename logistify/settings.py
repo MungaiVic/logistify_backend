@@ -29,6 +29,7 @@ DEBUG = True
 
 ALLOWED_HOSTS = [
     'logistify-backend.onrender.com',
+    "localhost",
 ]
 
 # Application definition
@@ -47,7 +48,8 @@ INSTALLED_APPS = [
     "corsheaders",
 
     # Created Apps
-    'authapp',
+    'authapp.apps.AuthappConfig',
+    'orders.apps.OrdersConfig'
 ]
 
 MIDDLEWARE = [
@@ -138,12 +140,12 @@ AUTH_PASSWORD_VALIDATORS = [
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
-    "https://logistify-frontend-f2fg6xoa5-victors-projects-e7b8d176.vercel.app/",
+    "https://logistify-frontend-f2fg6xoa5-victors-projects-e7b8d176.vercel.app",
 ]
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:8000",
     "http://localhost:3000",
-    "https://logistify-frontend-f2fg6xoa5-victors-projects-e7b8d176.vercel.app/",
+    "https://logistify-frontend-f2fg6xoa5-victors-projects-e7b8d176.vercel.app",
 ]
 CORS_ALLOW_METHODS = [
     "GET",
@@ -160,7 +162,7 @@ CORS_ALLOW_METHODS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Africa/Nairobi'
 
 USE_I18N = True
 

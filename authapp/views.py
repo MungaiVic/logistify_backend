@@ -32,13 +32,18 @@ class UserLogin(APIView):
 
         if user_found is not None:
             token, _ = Token.objects.get_or_create(user=user_found)
+            # Get organisation
             user_data = {
                 'auth_token': token.key,
                 'user_id': str(user_found.id),
                 'user_first_name': user_found.first_name,
                 'user_last_name': user_found.last_name,
                 'user_email': user_found.email,
+                'role': user_found.role
             }
+
+            if user_found.organization:
+                user_data['org_id']= user_found.organization.id
             return Response(data=user_data, status=status.HTTP_200_OK)
         return Response(data={"message": "Unable to login with the provided credentials"},
                         status=status.HTTP_401_UNAUTHORIZED)
