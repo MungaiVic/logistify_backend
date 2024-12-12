@@ -138,10 +138,12 @@ AUTH_PASSWORD_VALIDATORS = [
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "https://logistify-frontend-f2fg6xoa5-victors-projects-e7b8d176.vercel.app/",
 ]
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:8000",
     "http://localhost:3000",
+    "https://logistify-frontend-f2fg6xoa5-victors-projects-e7b8d176.vercel.app/",
 ]
 CORS_ALLOW_METHODS = [
     "GET",
