@@ -1,0 +1,17 @@
+repos:
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.8.2
+    hooks:
+      - id: bandit
+        name: bandit (Python SAST)
+        args: ["-r", ".", "-11", "-c", "bandit.yaml"]
+        pass_filenames: false
+
+  - repo: local
+    hooks:
+      - id: safety
+        name: Safety Check
+        entry: safety check -r requirements.txt
+        language: system
+        pass_filenames: false
+        types: [python]
