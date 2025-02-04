@@ -4,14 +4,14 @@ repos:
     hooks:
       - id: bandit
         name: bandit (Python SAST)
-        args: ["-r", ".", "-11", "-c", "bandit.yaml"]
+        args: ["-r", ".", "-ll", "-c", "bandit.yaml"]
         pass_filenames: false
 
   - repo: local
     hooks:
       - id: safety
         name: Safety Check
-        entry: safety check -r requirements.txt
-        language: system
+        entry: safety scan -r requirements.txt
+        language: python
         pass_filenames: false
         types: [python]

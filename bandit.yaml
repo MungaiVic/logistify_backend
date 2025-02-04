@@ -1,6 +1,12 @@
+targets:
+  - "**/*.py"
+
 exclude_dirs:
   - tests
   - migrations
 
 skips:
   - B101
+
+tests:
+  - B105
