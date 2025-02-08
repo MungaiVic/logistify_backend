@@ -30,6 +30,7 @@ DEBUG = True
 ALLOWED_HOSTS = [
     'logistify-backend.onrender.com',
     "localhost",
+    "127.0.0.1"
 ]
 
 # Application definition
@@ -46,6 +47,8 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
     "django_filters",
     "corsheaders",
+    "django_extensions",
+    "csp",
 
     # Created Apps
     'authapp.apps.AuthappConfig',
@@ -55,6 +58,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'csp.middleware.CSPMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -155,7 +159,8 @@ CORS_ALLOW_METHODS = [
     "PUT",
 ]
 
-
+SECURE_SSL_REDIRECT = True  # Redirect HTTP to HTTPS
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 # Internationalization
 # https://docs.djangoproject.com/en/5.1/topics/i18n/
